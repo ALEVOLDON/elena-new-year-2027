@@ -137,19 +137,76 @@ body {
 .top-controls {
   position: fixed;
   top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
   right: max(14px, env(safe-area-inset-right));
   z-index: 20;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.top-controls > * {
+  pointer-events: auto;
+}
+
+.media-controls {
+  display: flex;
+  align-items: center;
   gap: 8px;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 215, 151, 0.3);
+  background: rgba(8, 22, 36, 0.64);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  gap: 2px;
+}
+
+.lang-btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: transparent;
+  color: rgba(244, 239, 230, 0.78);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: #fff8ee;
+  background: rgba(240, 215, 151, 0.14);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: rgba(240, 215, 151, 0.24);
+  color: var(--gold-light);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
   .top-controls {
     position: relative;
     top: auto;
+    left: auto;
     right: auto;
-    padding: max(12px, env(safe-area-inset-top)) 16px 0;
+    flex-wrap: wrap;
+    padding: max(12px, env(safe-area-inset-top)) 14px 0;
   }
 }
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <!-- Ambient winter sky, snowfall, lanterns & Silvester fireworks canvas -->
@@ -21,35 +21,44 @@
   <!-- Twinkling subtle stars layer -->
   <div class="stars-layer" aria-hidden="true"></div>
 
-  <!-- Accessible top controls (motion pause WCAG 2.2.2 + optional sound) -->
+  <!-- Accessible top controls (language switcher + motion pause WCAG 2.2.2 + optional sound) -->
   <header class="top-controls" aria-label="Управление открыткой">
-    <button
-      id="motion-toggle"
-      type="button"
-      class="control-pill"
-      aria-label="Поставить анимацию на паузу"
-    >
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <rect class="icon-pause" x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
-        <rect class="icon-pause" x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
-        <polygon class="icon-play" points="7,5 19,12 7,19" fill="currentColor" />
-      </svg>
-      <span id="motion-label">Пауза</span>
-    </button>
+    <nav id="lang-switcher" class="lang-switcher" aria-label="Language / Язык / Мова / Sprache">
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+      <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false" lang="uk">UA</button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" lang="de">DE</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </nav>
 
-    <button
-      id="sound-toggle"
-      type="button"
-      class="control-pill"
-      aria-label="Включить новогоднюю мелодию"
-    >
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
-        <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        <path class="sound-mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-      <span id="sound-label">Звук</span>
-    </button>
+    <div class="media-controls">
+      <button
+        id="motion-toggle"
+        type="button"
+        class="control-pill"
+        aria-label="Поставить анимацию на паузу"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect class="icon-pause" x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+          <rect class="icon-pause" x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+          <polygon class="icon-play" points="7,5 19,12 7,19" fill="currentColor" />
+        </svg>
+        <span id="motion-label">Пауза</span>
+      </button>
+
+      <button
+        id="sound-toggle"
+        type="button"
+        class="control-pill"
+        aria-label="Включить новогоднюю мелодию"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+          <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path class="sound-mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span id="sound-label">Звук</span>
+      </button>
+    </div>
   </header>
 
   <!-- Main stage -->
@@ -90,9 +99,9 @@
         </div>
 
         <div class="envelope-content">
-          <p class="envelope-kicker">Silvester · Германия</p>
-          <h1 class="envelope-title">Для Елены</h1>
-          <p class="envelope-subtitle">Письмо с теплом и новогодними пожеланиями</p>
+          <p class="envelope-kicker" data-i18n="envelopeKicker">Silvester · Германия</p>
+          <h1 class="envelope-title" data-i18n="envelopeTitle">Для Елены</h1>
+          <p class="envelope-subtitle" data-i18n="envelopeSubtitle">Письмо с теплом и новогодними пожеланиями</p>
 
           <button
             id="open-card-btn"
@@ -103,10 +112,10 @@
           >
             <span class="wax-seal-ring" aria-hidden="true"></span>
             <span class="wax-seal-year">2027</span>
-            <span class="wax-seal-hint">Открыть</span>
+            <span class="wax-seal-hint" data-i18n="openBtn">Открыть</span>
           </button>
 
-          <p class="tap-note">Нажми на печать, чтобы открыть открытку</p>
+          <p class="tap-note" data-i18n="tapNote">Нажми на печать, чтобы открыть открытку</p>
         </div>
       </div>
     </section>
@@ -143,7 +152,7 @@
 
         <!-- Ribbon & Berlin Time Countdown -->
         <div class="card-header-meta">
-          <span class="badge-de">Frohes Neues Jahr</span>
+          <span class="badge-de" data-i18n="badge">Frohes Neues Jahr</span>
           <div id="berlin-countdown" class="berlin-countdown" aria-live="off">
             Загружаю время Германии…
           </div>
@@ -160,28 +169,29 @@
 
         <!-- Main greeting -->
         <header class="greeting-header">
-          <p class="greeting-de">Guten Rutsch ins neue Jahr!</p>
-          <h2 class="greeting-title">С Новым 2027 годом,<br><span class="recipient-name">Елена!</span></h2>
+          <p class="greeting-de" data-i18n="greetingSub">Guten Rutsch ins neue Jahr!</p>
+          <h2 class="greeting-title"><span data-i18n="greetingPrefix">С Новым 2027 годом,</span><br><span class="recipient-name" data-i18n="recipientVocative">Елена!</span></h2>
         </header>
 
         <div class="greeting-body">
-          <p>
+          <p data-i18n="bodyP1">
             Пусть 2027 год принесёт тебе много тёплого света,
             уютных зимних вечеров, солнечных прогулок и поводов для искренней улыбки.
           </p>
-          <p>
+          <p data-i18n="bodyP2">
             Желаю лёгких дорог, вдохновения, красивых путешествий, спокойствия на душе
             и рядом людей, с которыми всегда легко и по-настоящему хорошо. Пусть даже
             на расстоянии ты всегда чувствуешь, как тебя ценят и любят!
           </p>
           <p class="signature">
-            С теплом, самыми добрыми мыслями<br>и верой в твоё прекрасное новое начало
+            <span data-i18n="sigLine1">С теплом, самыми добрыми мыслями</span><br>
+            <span data-i18n="sigLine2">и верой в твоё прекрасное новое начало</span>
           </p>
         </div>
 
         <!-- German Silvester lucky charms (Glücksbringer) -->
         <section class="charms-section" aria-labelledby="charms-heading">
-          <h3 id="charms-heading" class="charms-heading">
+          <h3 id="charms-heading" class="charms-heading" data-i18n="charmsHeading">
             Четыре немецких талисмана удачи — выбери свой
           </h3>
 
@@ -196,7 +206,7 @@
                 <circle cx="24" cy="22" r="3" fill="#b7e4c7" opacity="0.65" />
               </svg>
               <span class="charm-name">Kleeblatt</span>
-              <span class="charm-ru">Удача</span>
+              <span class="charm-ru" data-i18n="charmKleeblattLabel">Удача</span>
             </button>
 
             <button type="button" class="charm-btn" data-charm="hufeisen" aria-pressed="false">
@@ -209,7 +219,7 @@
                 <circle cx="33.5" cy="25.5" r="1.2" fill="#5c4213" />
               </svg>
               <span class="charm-name">Hufeisen</span>
-              <span class="charm-ru">Уют и тепло</span>
+              <span class="charm-ru" data-i18n="charmHufeisenLabel">Уют и тепло</span>
             </button>
 
             <button type="button" class="charm-btn" data-charm="schwein" aria-pressed="false">
@@ -225,7 +235,7 @@
                 <circle cx="30" cy="22" r="0.5" fill="#fff" />
               </svg>
               <span class="charm-name">Glücksschwein</span>
-              <span class="charm-ru">Достаток</span>
+              <span class="charm-ru" data-i18n="charmSchweinLabel">Достаток</span>
             </button>
 
             <button type="button" class="charm-btn" data-charm="pilz" aria-pressed="false">
@@ -239,21 +249,21 @@
                 <circle cx="23.5" cy="22" r="1.8" fill="#fdf8ef" />
               </svg>
               <span class="charm-name">Fliegenpilz</span>
-              <span class="charm-ru">Чудеса</span>
+              <span class="charm-ru" data-i18n="charmPilzLabel">Чудеса</span>
             </button>
           </div>
 
-          <div id="charm-wish-box" class="charm-wish-box" aria-live="polite">
+          <div id="charm-wish-box" class="charm-wish-box" aria-live="polite" data-i18n="charmPrompt">
             Нажми на любой талисман, чтобы открыть маленькое пожелание на 2027 год.
           </div>
         </section>
 
         <!-- Interactive actions -->
         <div class="card-actions">
-          <button id="fireworks-btn" type="button" class="btn btn-primary">
+          <button id="fireworks-btn" type="button" class="btn btn-primary" data-i18n="fireworksBtn">
             Запустить салют
           </button>
-          <button id="wish-toggle-btn" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="wish-panel">
+          <button id="wish-toggle-btn" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="wish-panel" data-i18n="wishBtn">
             Загадать желание
           </button>
         </div>
@@ -261,7 +271,7 @@
         <!-- Inline secret wish launcher -->
         <div id="wish-panel" class="wish-panel" hidden>
           <form id="wish-form" class="wish-form">
-            <label for="wish-input" class="wish-label">
+            <label for="wish-input" class="wish-label" data-i18n="wishLabel">
               Напиши желание на 2027 год (оно останется только у тебя и улетит фонариком в небо):
             </label>
             <div class="wish-input-row">
@@ -273,7 +283,7 @@
                 placeholder="Например: больше путешествий и тепла…"
                 autocomplete="off"
               >
-              <button type="submit" class="btn btn-primary btn-compact">
+              <button type="submit" class="btn btn-primary btn-compact" data-i18n="wishSubmit">
                 Отпустить
               </button>
             </div>
@@ -283,8 +293,8 @@
         <p id="wish-status" class="wish-status" aria-live="polite" hidden></p>
 
         <footer class="card-footer">
-          <p class="footer-hint">Кстати, можно нажимать прямо на ночное небо за открыткой — там тоже вспыхивает салют ✨</p>
-          <button id="close-card-btn" type="button" class="link-btn">
+          <p class="footer-hint" data-i18n="footerHint">Кстати, можно нажимать прямо на ночное небо за открыткой — там тоже вспыхивает салют ✨</p>
+          <button id="close-card-btn" type="button" class="link-btn" data-i18n="closeBtn">
             Закрыть конверт
           </button>
         </footer>
@@ -372,6 +382,6 @@
     </svg>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

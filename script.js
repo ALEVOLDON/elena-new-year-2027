@@ -11,21 +11,295 @@
   const TARGET_YEAR = 2027;
   const TARGET_UTC_MS = Date.UTC(2026, 11, 31, 23, 0, 0); // 01.01.2027 00:00 CET (UTC+1)
 
-  const CHARM_WISHES = {
-    kleeblatt:
-      'Kleeblatt — клевер на удачу: пусть 2027 год мягко подбрасывает тебе счастливые совпадения, верные решения и тёплых людей на каждом шагу.',
-    hufeisen:
-      'Hufeisen — подкова на счастье: пусть в твоей жизни всегда будет место уюту, спокойствию, ароматному чаю и доброму смеху.',
-    schwein:
-      'Glücksschwein — символ достатка: пусть в новом году щедро сбывается всё задуманное — от смелых проектов до долгожданных путешествий.',
-    pilz:
-      'Fliegenpilz — грибок на радость: пусть год почаще удивляет маленькими чудесами, хорошими новостями и лёгким солнечным настроением!'
+  const STORAGE_LANG_KEY = 'elena-card-lang';
+  const SUPPORTED_LANGS = ['ru', 'uk', 'de', 'en'];
+
+  const I18N = {
+    ru: {
+      htmlLang: 'ru',
+      title: 'С Новым 2027 годом, Елена! · Frohes Neues Jahr',
+      metaDescription: 'Интерактивная новогодняя открытка для Елены — Silvester 2027.',
+      controlsAria: 'Управление открыткой',
+      envelopeAria: 'Закрытый праздничный конверт для Елены',
+      cardAria: 'Новогодняя открытка для Елены',
+      charmsAria: 'Талисманы удачи Glücksbringer',
+      motionPause: 'Пауза',
+      motionPlay: 'Анимация',
+      motionPauseAria: 'Поставить анимацию на паузу',
+      motionPlayAria: 'Включить анимацию',
+      soundOff: 'Звук',
+      soundOn: 'Звук вкл',
+      soundOffAria: 'Включить новогоднюю мелодию',
+      soundOnAria: 'Выключить новогоднюю мелодию',
+      envelopeKicker: 'Silvester · Германия',
+      envelopeTitle: 'Для Елены',
+      envelopeSubtitle: 'Письмо с теплом и новогодними пожеланиями',
+      openBtn: 'Открыть',
+      tapNote: 'Нажми на печать, чтобы открыть открытку',
+      badge: 'Frohes Neues Jahr',
+      countdownArrived: '✨ 2027 уже наступил в Германии!',
+      countdownPrefix: 'До 2027 в Германии: ',
+      hourShort: 'ч',
+      dayForms: ['день', 'дня', 'дней'],
+      durationLocale: 'ru-RU',
+      greetingSub: 'Guten Rutsch ins neue Jahr!',
+      greetingPrefix: 'С Новым 2027 годом,',
+      recipientVocative: 'Елена!',
+      bodyP1:
+        'Пусть 2027 год принесёт тебе много тёплого света, уютных зимних вечеров, солнечных прогулок и поводов для искренней улыбки.',
+      bodyP2:
+        'Желаю лёгких дорог, вдохновения, красивых путешествий, спокойствия на душе и рядом людей, с которыми всегда легко и по-настоящему хорошо. Пусть даже на расстоянии ты всегда чувствуешь, как тебя ценят и любят!',
+      sigLine1: 'С теплом, самыми добрыми мыслями',
+      sigLine2: 'и верой в твоё прекрасное новое начало',
+      charmsHeading: 'Четыре немецких талисмана удачи — выбери свой',
+      charmKleeblattLabel: 'Удача',
+      charmHufeisenLabel: 'Уют и тепло',
+      charmSchweinLabel: 'Достаток',
+      charmPilzLabel: 'Чудеса',
+      charmPrompt: 'Нажми на любой талисман, чтобы открыть маленькое пожелание на 2027 год.',
+      charmWishes: {
+        kleeblatt:
+          'Kleeblatt — клевер на удачу: пусть 2027 год мягко подбрасывает тебе счастливые совпадения, верные решения и тёплых людей на каждом шагу.',
+        hufeisen:
+          'Hufeisen — подкова на счастье: пусть в твоей жизни всегда будет место уюту, спокойствию, ароматному чаю и доброму смеху.',
+        schwein:
+          'Glücksschwein — символ достатка: пусть в новом году щедро сбывается всё задуманное — от смелых проектов до долгожданных путешествий.',
+        pilz:
+          'Fliegenpilz — грибок на радость: пусть год почаще удивляет маленькими чудесами, хорошими новостями и лёгким солнечным настроением!'
+      },
+      fireworksBtn: 'Запустить салют',
+      wishBtn: 'Загадать желание',
+      wishLabel: 'Напиши желание на 2027 год (оно останется только у тебя и улетит фонариком в небо):',
+      wishPlaceholder: 'Например: больше путешествий и тепла…',
+      wishSubmit: 'Отпустить',
+      wishStatus: '✨ Твоё желание уже летит фонариком в зимнее небо. Пусть в 2027 году оно обязательно сбудется!',
+      footerHint: 'Кстати, можно нажимать прямо на ночное небо за открыткой — там тоже вспыхивает салют ✨',
+      closeBtn: 'Закрыть конверт'
+    },
+    uk: {
+      htmlLang: 'uk',
+      title: 'З Новим 2027 роком, Олено! · Frohes Neues Jahr',
+      metaDescription: 'Інтерактивна новорічна листівка для Олени — Silvester 2027.',
+      controlsAria: 'Керування листівкою',
+      envelopeAria: 'Закритий святковий конверт для Олени',
+      cardAria: 'Новорічна листівка для Олени',
+      charmsAria: 'Талісмани удачі Glücksbringer',
+      motionPause: 'Пауза',
+      motionPlay: 'Анімація',
+      motionPauseAria: 'Поставити анімацію на паузу',
+      motionPlayAria: 'Увімкнути анімацію',
+      soundOff: 'Звук',
+      soundOn: 'Звук увімк.',
+      soundOffAria: 'Увімкнути новорічну мелодію',
+      soundOnAria: 'Вимкнути новорічну мелодію',
+      envelopeKicker: 'Silvester · Німеччина',
+      envelopeTitle: 'Для Олени',
+      envelopeSubtitle: 'Лист із теплом та новорічними побажаннями',
+      openBtn: 'Відкрити',
+      tapNote: 'Натисни на печатку, щоб відкрити листівку',
+      badge: 'Frohes Neues Jahr',
+      countdownArrived: '✨ 2027 вже настав у Німеччині!',
+      countdownPrefix: 'До 2027 у Німеччині: ',
+      hourShort: 'год',
+      dayForms: ['день', 'дні', 'днів'],
+      durationLocale: 'uk-UA',
+      greetingSub: 'Guten Rutsch ins neue Jahr!',
+      greetingPrefix: 'З Новим 2027 роком,',
+      recipientVocative: 'Олено!',
+      bodyP1:
+        'Нехай 2027 рік принесе тобі багато теплого світла, затишних зимових вечорів, сонячних прогулянок і приводів для щирої усмішки.',
+      bodyP2:
+        'Бажаю легких доріг, натхнення, гарних подорожей, спокою на душі й поруч людей, із якими завжди легко та по-справжньому добре. Нехай навіть на відстані ти завжди відчуваєш, як тебе цінують і люблять!',
+      sigLine1: 'З теплом, найдобрішими думками',
+      sigLine2: 'та вірою у твій прекрасний новий початок',
+      charmsHeading: 'Чотири німецькі талісмани удачі — обери свій',
+      charmKleeblattLabel: 'Удача',
+      charmHufeisenLabel: 'Затишок і тепло',
+      charmSchweinLabel: 'Достаток',
+      charmPilzLabel: 'Дива',
+      charmPrompt: 'Натисни на будь-який талісман, щоб відкрити маленьке побажання на 2027 рік.',
+      charmWishes: {
+        kleeblatt:
+          'Kleeblatt — конюшина на удачу: нехай 2027 рік м’яко підкидає тобі щасливі збіги, вірні рішення та теплих людей на кожному кроці.',
+        hufeisen:
+          'Hufeisen — підкова на щастя: нехай у твоєму житті завжди буде місце затишку, спокою, запашному чаю та доброму сміху.',
+        schwein:
+          'Glücksschwein — символ достатку: нехай у новому році щедро збувається все задумане — від сміливих проєктів до омріяних подорожей.',
+        pilz:
+          'Fliegenpilz — грибочок на радість: нехай рік частіше дивує маленькими дивами, добрими новинами та легким сонячним настроєм!'
+      },
+      fireworksBtn: 'Запустити салют',
+      wishBtn: 'Загадати бажання',
+      wishLabel: 'Напиши бажання на 2027 рік (воно залишиться лише у тебе й полетить ліхтариком у небо):',
+      wishPlaceholder: 'Наприклад: більше подорожей і тепла…',
+      wishSubmit: 'Відпустити',
+      wishStatus: '✨ Твоє бажання вже летить ліхтариком у зимове небо. Нехай у 2027 році воно неодмінно здійсниться!',
+      footerHint: 'До речі, можна натискати прямо на нічне небо за листівкою — там теж спалахує салют ✨',
+      closeBtn: 'Закрити конверт'
+    },
+    de: {
+      htmlLang: 'de',
+      title: 'Frohes Neues Jahr 2027, Elena!',
+      metaDescription: 'Interaktive Silvester-Grußkarte für Elena — 2027.',
+      controlsAria: 'Kartensteuerung',
+      envelopeAria: 'Verschlossener Festtagsumschlag für Elena',
+      cardAria: 'Neujahrskarte für Elena',
+      charmsAria: 'Glücksbringer zu Silvester',
+      motionPause: 'Pause',
+      motionPlay: 'Animation',
+      motionPauseAria: 'Animation pausieren',
+      motionPlayAria: 'Animation starten',
+      soundOff: 'Ton',
+      soundOn: 'Ton an',
+      soundOffAria: 'Melodie einschalten',
+      soundOnAria: 'Melodie ausschalten',
+      envelopeKicker: 'Silvester · Deutschland',
+      envelopeTitle: 'Für Elena',
+      envelopeSubtitle: 'Ein Brief voller Wärme und guter Wünsche fürs neue Jahr',
+      openBtn: 'Öffnen',
+      tapNote: 'Klicke auf das Siegel, um die Karte zu öffnen',
+      badge: 'Silvester 2026 · 2027',
+      countdownArrived: '✨ 2027 ist in Deutschland da!',
+      countdownPrefix: 'Bis 2027 in Deutschland: ',
+      hourShort: 'Std.',
+      dayForms: ['Tag', 'Tage', 'Tage'],
+      durationLocale: 'de-DE',
+      greetingSub: 'Guten Rutsch ins neue Jahr!',
+      greetingPrefix: 'Frohes Neues Jahr 2027,',
+      recipientVocative: 'Elena!',
+      bodyP1:
+        'Möge das Jahr 2027 dir viel warmes Licht, gemütliche Winterabende, sonnige Spaziergänge und viele Gründe für ein echtes Lächeln bringen.',
+      bodyP2:
+        'Ich wünsche dir leichte Wege, Inspiration, schöne Reisen, innere Ruhe und Menschen an deiner Seite, mit denen sich alles leicht und gut anfühlt. Spüre auch aus der Ferne immer, wie sehr du geschätzt wirst!',
+      sigLine1: 'Mit viel Wärme, den besten Gedanken',
+      sigLine2: 'und Freude auf deinen schönen neuen Anfang',
+      charmsHeading: 'Vier Glücksbringer zu Silvester — wähle deinen',
+      charmKleeblattLabel: 'Glück',
+      charmHufeisenLabel: 'Geborgenheit',
+      charmSchweinLabel: 'Fülle',
+      charmPilzLabel: 'Wunder',
+      charmPrompt: 'Klicke auf einen Glücksbringer, um einen kleinen Wunsch für 2027 zu öffnen.',
+      charmWishes: {
+        kleeblatt:
+          'Kleeblatt: Möge dir 2027 sanft glückliche Zufälle, stimmige Entscheidungen und herzliche Begegnungen auf jedem Schritt schenken.',
+        hufeisen:
+          'Hufeisen: Möge in deinem Leben immer Platz für Gemütlichkeit, Ruhe, duftenden Tee und fröhliches Lachen sein.',
+        schwein:
+          'Glücksschwein: Möge sich alles, was du dir vornimmst, großzügig erfüllen — von mutigen Ideen bis zu lang ersehnten Reisen.',
+        pilz:
+          'Fliegenpilz: Möge dich das neue Jahr oft mit kleinen Wundern, guten Nachrichten und sonniger Leichtigkeit überraschen!'
+      },
+      fireworksBtn: 'Feuerwerk starten',
+      wishBtn: 'Etwas wünschen',
+      wishLabel: 'Schreib deinen Wunsch für 2027 auf (er bleibt nur bei dir und steigt als Laterne in den Himmel):',
+      wishPlaceholder: 'Zum Beispiel: mehr Reisen und Wärme…',
+      wishSubmit: 'Steigen lassen',
+      wishStatus: '✨ Dein Wunsch fliegt nun als Laterne in den Winterhimmel. Möge er 2027 in Erfüllung gehen!',
+      footerHint: 'Übrigens: Du kannst auch direkt in den Nachthimmel hinter der Karte tippen ✨',
+      closeBtn: 'Umschlag schließen'
+    },
+    en: {
+      htmlLang: 'en',
+      title: 'Happy New Year 2027, Elena! · Frohes Neues Jahr',
+      metaDescription: 'Interactive New Year 2027 greeting card for Elena.',
+      controlsAria: 'Card controls',
+      envelopeAria: 'Sealed festive envelope for Elena',
+      cardAria: 'New Year card for Elena',
+      charmsAria: 'German lucky charms Glücksbringer',
+      motionPause: 'Pause',
+      motionPlay: 'Animation',
+      motionPauseAria: 'Pause animation',
+      motionPlayAria: 'Resume animation',
+      soundOff: 'Sound',
+      soundOn: 'Sound on',
+      soundOffAria: 'Turn on festive melody',
+      soundOnAria: 'Turn off festive melody',
+      envelopeKicker: 'Silvester · Germany',
+      envelopeTitle: 'For Elena',
+      envelopeSubtitle: 'A letter filled with warmth and New Year wishes',
+      openBtn: 'Open',
+      tapNote: 'Tap the wax seal to open the card',
+      badge: 'Frohes Neues Jahr',
+      countdownArrived: '✨ 2027 has arrived in Germany!',
+      countdownPrefix: 'Until 2027 in Germany: ',
+      hourShort: 'h',
+      dayForms: ['day', 'days', 'days'],
+      durationLocale: 'en-GB',
+      greetingSub: 'Guten Rutsch ins neue Jahr!',
+      greetingPrefix: 'Happy New Year 2027,',
+      recipientVocative: 'Elena!',
+      bodyP1:
+        'May 2027 fill your days with warm light, cozy winter evenings, sunny walks, and endless reasons for a genuine smile.',
+      bodyP2:
+        'Wishing you gentle roads, inspiration, memorable travels, peace of mind, and wonderful people by your side who make everything feel easy and bright. Even from afar, may you always feel how truly cherished you are!',
+      sigLine1: 'With warmth, the kindest thoughts,',
+      sigLine2: 'and excitement for your bright new beginning',
+      charmsHeading: 'Four German lucky charms — choose yours',
+      charmKleeblattLabel: 'Luck',
+      charmHufeisenLabel: 'Warmth',
+      charmSchweinLabel: 'Prosperity',
+      charmPilzLabel: 'Wonders',
+      charmPrompt: 'Tap any charm to reveal a little wish for 2027.',
+      charmWishes: {
+        kleeblatt:
+          'Kleeblatt (clover): May 2027 softly bring lucky coincidences, clear choices, and kind people at every turn.',
+        hufeisen:
+          'Hufeisen (horseshoe): May your days always hold space for coziness, calm, fragrant tea, and effortless laughter.',
+        schwein:
+          'Glücksschwein (lucky pig): May everything you dream of unfold generously — from bold projects to long-awaited journeys.',
+        pilz:
+          'Fliegenpilz (lucky mushroom): May the year surprise you often with small wonders, good news, and bright sunshine!'
+      },
+      fireworksBtn: 'Launch fireworks',
+      wishBtn: 'Make a wish',
+      wishLabel: 'Write a wish for 2027 (it stays private with you and floats up as a lantern):',
+      wishPlaceholder: 'For example: more travel and warmth…',
+      wishSubmit: 'Release',
+      wishStatus: '✨ Your wish is now drifting up into the winter sky. May it come true in 2027!',
+      footerHint: 'Tip: You can also click anywhere on the night sky behind the card for fireworks ✨',
+      closeBtn: 'Close envelope'
+    }
   };
+
+  function detectInitialLang() {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang')?.toLowerCase();
+    if (paramLang && SUPPORTED_LANGS.includes(paramLang)) {
+      return paramLang;
+    }
+
+    try {
+      const saved = localStorage.getItem(STORAGE_LANG_KEY);
+      if (saved && SUPPORTED_LANGS.includes(saved)) {
+        return saved;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
+    const candidates = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+    for (const locale of candidates) {
+      const lower = locale.toLowerCase();
+      if (lower.startsWith('uk')) return 'uk';
+      if (lower.startsWith('de')) return 'de';
+      if (lower.startsWith('ru')) return 'ru';
+      if (lower.startsWith('en')) return 'en';
+    }
+    return 'ru';
+  }
+
+  let currentLang = detectInitialLang();
+  let activeCharmKey = null;
+  let wishSubmitted = false;
 
   /* ---------- DOM References ---------- */
   const body = document.body;
   const canvas = document.getElementById('sky-canvas');
   const ctx = canvas.getContext('2d');
+
+  const topControls = document.querySelector('.top-controls');
+  const langButtons = [...document.querySelectorAll('.lang-btn')];
+  const metaDesc = document.querySelector('meta[name="description"]');
 
   const envelopeView = document.getElementById('envelope-view');
   const cardView = document.getElementById('card-view');
@@ -106,15 +380,80 @@
   let motionPaused = reducedMotionQuery.matches;
 
   function applyMotionUI() {
+    const t = I18N[currentLang];
     body.classList.toggle('motion-paused', motionPaused);
     if (motionPaused) {
-      motionLabel.textContent = 'Анимация';
-      motionToggle.setAttribute('aria-label', 'Включить анимацию');
+      motionLabel.textContent = t.motionPlay;
+      motionToggle.setAttribute('aria-label', t.motionPlayAria);
     } else {
-      motionLabel.textContent = 'Пауза';
-      motionToggle.setAttribute('aria-label', 'Поставить анимацию на паузу');
+      motionLabel.textContent = t.motionPause;
+      motionToggle.setAttribute('aria-label', t.motionPauseAria);
     }
   }
+
+  function applySoundUI() {
+    const t = I18N[currentLang];
+    soundToggle.classList.toggle('is-playing', soundEnabled);
+    if (soundEnabled) {
+      soundLabel.textContent = t.soundOn;
+      soundToggle.setAttribute('aria-label', t.soundOnAria);
+    } else {
+      soundLabel.textContent = t.soundOff;
+      soundToggle.setAttribute('aria-label', t.soundOffAria);
+    }
+  }
+
+  function applyLanguage(lang, persist = false) {
+    if (!I18N[lang]) return;
+    currentLang = lang;
+    const t = I18N[lang];
+
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.title;
+    if (metaDesc) metaDesc.setAttribute('content', t.metaDescription);
+    if (topControls) topControls.setAttribute('aria-label', t.controlsAria);
+    if (envelopeView) envelopeView.setAttribute('aria-label', t.envelopeAria);
+    if (cardView) cardView.setAttribute('aria-label', t.cardAria);
+    if (charmsGrid) charmsGrid.setAttribute('aria-label', t.charmsAria);
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (typeof t[key] === 'string') {
+        el.textContent = t[key];
+      }
+    });
+
+    if (wishInput) wishInput.placeholder = t.wishPlaceholder;
+    if (activeCharmKey && t.charmWishes[activeCharmKey]) {
+      charmWishBox.textContent = t.charmWishes[activeCharmKey];
+    }
+    if (wishSubmitted) {
+      wishStatus.textContent = t.wishStatus;
+    }
+
+    langButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    });
+
+    applyMotionUI();
+    applySoundUI();
+    updateBerlinCountdown();
+
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_LANG_KEY, lang);
+      } catch {
+        // Ignore storage access errors
+      }
+    }
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang, true);
+    });
+  });
+
   applyMotionUI();
 
   motionToggle.addEventListener('click', () => {
@@ -216,15 +555,11 @@
 
   soundToggle.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
-    soundToggle.classList.toggle('is-playing', soundEnabled);
+    applySoundUI();
     if (soundEnabled) {
       ensureAudio();
-      soundLabel.textContent = 'Звук вкл';
-      soundToggle.setAttribute('aria-label', 'Выключить новогоднюю мелодию');
       startMelody();
     } else {
-      soundLabel.textContent = 'Звук';
-      soundToggle.setAttribute('aria-label', 'Включить новогоднюю мелодию');
       stopMelody();
     }
   });
@@ -510,16 +845,23 @@
   });
 
   /* ---------- Berlin Time Countdown (Temporal API + safe fallback) ---------- */
-  function formatRuPlural(value, one, few, many) {
+  function formatDays(value, t) {
+    if (currentLang === 'de') {
+      return `${value} ${value === 1 ? t.dayForms[0] : t.dayForms[1]}`;
+    }
+    if (currentLang === 'en') {
+      return `${value} ${value === 1 ? t.dayForms[0] : t.dayForms[1]}`;
+    }
     const mod10 = value % 10;
     const mod100 = value % 100;
-    if (mod10 === 1 && mod100 !== 11) return `${value} ${one}`;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${value} ${few}`;
-    return `${value} ${many}`;
+    if (mod10 === 1 && mod100 !== 11) return `${value} ${t.dayForms[0]}`;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${value} ${t.dayForms[1]}`;
+    return `${value} ${t.dayForms[2]}`;
   }
 
   function updateBerlinCountdown() {
     if (!countdownEl) return;
+    const t = I18N[currentLang];
 
     // Prefer native Temporal API when supported
     if (typeof globalThis.Temporal !== 'undefined') {
@@ -531,17 +873,17 @@
         const remaining = now.until(target, { largestUnit: 'day', smallestUnit: 'second' });
 
         if (remaining.sign <= 0) {
-          countdownEl.textContent = `✨ ${TARGET_YEAR} уже наступил в Германии!`;
+          countdownEl.textContent = t.countdownArrived;
           return;
         }
 
         if (remaining.days > 0) {
-          countdownEl.textContent = `До ${TARGET_YEAR} в Германии: ${formatRuPlural(remaining.days, 'день', 'дня', 'дней')} ${remaining.hours} ч`;
+          countdownEl.textContent = `${t.countdownPrefix}${formatDays(remaining.days, t)} ${remaining.hours} ${t.hourShort}`;
           return;
         }
 
-        const formatted = remaining.toLocaleString('ru-RU', { style: 'short' });
-        countdownEl.textContent = `До ${TARGET_YEAR} в Германии: ${formatted}`;
+        const formatted = remaining.toLocaleString(t.durationLocale, { style: 'short' });
+        countdownEl.textContent = `${t.countdownPrefix}${formatted}`;
         return;
       } catch {
         // Fall through to Intl/UTC fallback
@@ -551,7 +893,7 @@
     // Reliable zero-dependency fallback for exact CET target (01.01.2027 00:00 Europe/Berlin)
     const diffMs = TARGET_UTC_MS - Date.now();
     if (diffMs <= 0) {
-      countdownEl.textContent = `✨ ${TARGET_YEAR} уже наступил в Германии!`;
+      countdownEl.textContent = t.countdownArrived;
       return;
     }
 
@@ -562,14 +904,14 @@
     const seconds = totalSeconds % 60;
 
     if (days > 0) {
-      countdownEl.textContent = `До ${TARGET_YEAR} в Германии: ${formatRuPlural(days, 'день', 'дня', 'дней')} ${hours} ч`;
+      countdownEl.textContent = `${t.countdownPrefix}${formatDays(days, t)} ${hours} ${t.hourShort}`;
     } else {
       const pad = (n) => String(n).padStart(2, '0');
-      countdownEl.textContent = `До ${TARGET_YEAR} в Германии: ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+      countdownEl.textContent = `${t.countdownPrefix}${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
     }
   }
 
-  updateBerlinCountdown();
+  applyLanguage(currentLang, false);
   setInterval(updateBerlinCountdown, 1000);
 
   /* ---------- Envelope Open / Close ---------- */
@@ -601,8 +943,9 @@
     charmButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.charm;
+        activeCharmKey = key;
         charmButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === btn)));
-        charmWishBox.textContent = CHARM_WISHES[key] || '';
+        charmWishBox.textContent = I18N[currentLang].charmWishes[key] || '';
         charmWishBox.classList.add('has-wish');
 
         if (soundEnabled) {
@@ -662,7 +1005,8 @@
     wishInput.value = '';
     wishToggleBtn.setAttribute('aria-expanded', 'false');
     await hideElement(wishPanel);
-    wishStatus.textContent = '✨ Твоё желание уже летит фонариком в зимнее небо. Пусть в 2027 году оно обязательно сбудется!';
+    wishSubmitted = true;
+    wishStatus.textContent = I18N[currentLang].wishStatus;
     wishStatus.hidden = false;
   });
 })();
