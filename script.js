@@ -480,75 +480,106 @@
 
   /* ---------- Gentle Web Audio Music Box & Chimes ---------- */
   let audioCtx = null;
+  let masterGain = null;
   let soundEnabled = false;
   let melodyTimer = null;
   let melodyStep = 0;
 
-  // Delicate waltz-like festive celesta progression (frequencies in Hz)
+  // Cozy music-box melody (notes + beat durations in ms)
+  // Gentle winter bell motif inspired by classic holiday chimes
   const MELODY = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 698.46, 880.0, 698.46,
-    523.25, 659.25, 783.99, 1046.5,
-    880.0, 783.99, 659.25, 587.33
+    [659.25, 420], [659.25, 420], [659.25, 760],
+    [659.25, 420], [659.25, 420], [659.25, 760],
+    [659.25, 420], [783.99, 420], [523.25, 560], [587.33, 280], [659.25, 920],
+    [698.46, 420], [698.46, 420], [698.46, 560], [698.46, 280],
+    [698.46, 420], [659.25, 420], [659.25, 420], [659.25, 220], [659.25, 220],
+    [783.99, 420], [783.99, 420], [698.46, 420], [587.33, 420], [523.25, 1080]
   ];
 
-  function ensureAudio() {
+  async function ensureAudio() {
     if (!audioCtx) {
       const AudioCtor = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtor) {
-        audioCtx = new AudioCtor();
+      if (!AudioCtor) return false;
+      audioCtx = new AudioCtor();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.72;
+      masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') {
+      try {
+        await audioCtx.resume();
+      } catch {
+        return false;
       }
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
+    return audioCtx.state === 'running';
   }
 
-  function playChime(freq, duration = 0.9, volume = 0.045) {
-    if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+  function playChime(freq, duration = 1.1, volume = 0.16) {
+    if (!soundEnabled || !audioCtx || !masterGain || audioCtx.state !== 'running') return;
     const now = audioCtx.currentTime;
+
     const osc = audioCtx.createOscillator();
     const overtone = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const sparkle = audioCtx.createOscillator();
+    const noteGain = audioCtx.createGain();
+    const overGain = audioCtx.createGain();
+    const sparkleGain = audioCtx.createGain();
 
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, now);
+
     overtone.type = 'triangle';
     overtone.frequency.setValueAtTime(freq * 2, now);
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    sparkle.type = 'sine';
+    sparkle.frequency.setValueAtTime(freq * 3, now);
 
-    const overGain = audioCtx.createGain();
-    overGain.gain.setValueAtTime(0.18, now);
+    noteGain.gain.setValueAtTime(0.0001, now);
+    noteGain.gain.linearRampToValueAtTime(volume, now + 0.018);
+    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-    osc.connect(gain);
+    overGain.gain.setValueAtTime(0.24, now);
+    sparkleGain.gain.setValueAtTime(0.07, now);
+
+    osc.connect(noteGain);
     overtone.connect(overGain);
-    overGain.connect(gain);
-    gain.connect(audioCtx.destination);
+    overGain.connect(noteGain);
+    sparkle.connect(sparkleGain);
+    sparkleGain.connect(noteGain);
+    noteGain.connect(masterGain);
 
     osc.start(now);
     overtone.start(now);
-    osc.stop(now + duration + 0.04);
-    overtone.stop(now + duration + 0.04);
+    sparkle.start(now);
+    osc.stop(now + duration + 0.05);
+    overtone.stop(now + duration + 0.05);
+    sparkle.stop(now + duration + 0.05);
   }
 
-  function startMelody() {
+  function scheduleNextNote() {
+    if (!soundEnabled) return;
+    const [freq, stepMs] = MELODY[melodyStep % MELODY.length];
+    playChime(freq, Math.max(0.95, stepMs / 650), 0.15);
+    // Soft warm bass harmony on phrase starts
+    if (melodyStep % MELODY.length === 0 || melodyStep % MELODY.length === 6) {
+      playChime(freq / 2, 1.8, 0.07);
+    }
+    melodyStep += 1;
+    melodyTimer = setTimeout(scheduleNextNote, stepMs);
+  }
+
+  async function startMelody() {
     stopMelody();
     melodyStep = 0;
-    const tick = () => {
-      if (!soundEnabled) return;
-      playChime(MELODY[melodyStep % MELODY.length], 1.15, 0.032);
-      melodyStep += 1;
-    };
-    tick();
-    melodyTimer = setInterval(tick, 680);
+    const ready = await ensureAudio();
+    if (!ready || !soundEnabled) return;
+    scheduleNextNote();
   }
 
   function stopMelody() {
     if (melodyTimer) {
-      clearInterval(melodyTimer);
+      clearTimeout(melodyTimer);
       melodyTimer = null;
     }
   }
@@ -557,7 +588,6 @@
     soundEnabled = !soundEnabled;
     applySoundUI();
     if (soundEnabled) {
-      ensureAudio();
       startMelody();
     } else {
       stopMelody();
@@ -630,7 +660,7 @@
       });
     }
     if (soundEnabled) {
-      playChime(587 + Math.random() * 340, 0.55, 0.022);
+      playChime(587 + Math.random() * 340, 0.55, 0.06);
     }
   }
 
@@ -918,10 +948,12 @@
   openCardBtn.addEventListener('click', async () => {
     openCardBtn.setAttribute('aria-expanded', 'true');
     if (soundEnabled) {
-      ensureAudio();
-      playChime(523.25, 0.8, 0.04);
-      setTimeout(() => playChime(659.25, 0.9, 0.04), 120);
-      setTimeout(() => playChime(783.99, 1.2, 0.045), 240);
+      ensureAudio().then((ready) => {
+        if (!ready) return;
+        playChime(523.25, 0.85, 0.1);
+        setTimeout(() => playChime(659.25, 0.95, 0.1), 120);
+        setTimeout(() => playChime(783.99, 1.25, 0.11), 240);
+      });
     }
 
     launchFireworksVolley(5);
@@ -949,7 +981,7 @@
         charmWishBox.classList.add('has-wish');
 
         if (soundEnabled) {
-          playChime(659.25 + Math.random() * 240, 0.7, 0.038);
+          playChime(659.25 + Math.random() * 240, 0.75, 0.095);
         }
         if (!motionPaused) {
           const rect = btn.getBoundingClientRect();
@@ -998,8 +1030,8 @@
       setTimeout(() => launchRocket(width * 0.5, height * 0.2), 450);
     }
     if (soundEnabled) {
-      playChime(783.99, 1.1, 0.04);
-      setTimeout(() => playChime(1046.5, 1.4, 0.042), 160);
+      playChime(783.99, 1.15, 0.1);
+      setTimeout(() => playChime(1046.5, 1.45, 0.11), 160);
     }
 
     wishInput.value = '';
