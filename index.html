@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Новым 2027 годом, Елена! · Frohes Neues Jahr</title>
+  <meta name="description" content="Интерактивная новогодняя открытка для Елены в Германии — Silvester 2027.">
+  <meta name="theme-color" content="#081523">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient winter sky, snowfall, lanterns & Silvester fireworks canvas -->
+  <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Distant warm twilight glow -->
+  <div class="aurora-glow" aria-hidden="true"></div>
+
+  <!-- Twinkling subtle stars layer -->
+  <div class="stars-layer" aria-hidden="true"></div>
+
+  <!-- Accessible top controls (motion pause WCAG 2.2.2 + optional sound) -->
+  <header class="top-controls" aria-label="Управление открыткой">
+    <button
+      id="motion-toggle"
+      type="button"
+      class="control-pill"
+      aria-label="Поставить анимацию на паузу"
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect class="icon-pause" x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+        <rect class="icon-pause" x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+        <polygon class="icon-play" points="7,5 19,12 7,19" fill="currentColor" />
+      </svg>
+      <span id="motion-label">Пауза</span>
+    </button>
+
+    <button
+      id="sound-toggle"
+      type="button"
+      class="control-pill"
+      aria-label="Включить новогоднюю мелодию"
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor" />
+        <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path class="sound-mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <span id="sound-label">Звук</span>
+    </button>
+  </header>
+
+  <!-- Main stage -->
+  <main class="stage">
+    <!-- Closed wax-sealed envelope -->
+    <section
+      id="envelope-view"
+      class="envelope-view"
+      aria-label="Закрытый праздничный конверт для Елены"
+    >
+      <div class="envelope-shell">
+        <!-- Decorative SVG envelope fold lines -->
+        <svg class="envelope-flaps" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#193952" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#0f2538" stop-opacity="0.98" />
+            </linearGradient>
+          </defs>
+          <path d="M0 0 L300 220 L600 0 Z" fill="url(#flapGrad)" stroke="rgba(231, 200, 127, 0.28)" stroke-width="1.2" />
+          <path d="M0 400 L220 190" stroke="rgba(231, 200, 127, 0.14)" stroke-width="1" />
+          <path d="M600 400 L380 190" stroke="rgba(231, 200, 127, 0.14)" stroke-width="1" />
+        </svg>
+
+        <!-- Air-mail stamp inspired by Germany -->
+        <div class="postage-group" aria-hidden="true">
+          <div class="postmark">
+            <span>DE · 31.12</span>
+            <span class="postmark-year">2026</span>
+          </div>
+          <div class="stamp">
+            <svg viewBox="0 0 40 40" class="stamp-icon">
+              <path d="M20 4l2.2 6.8h7.1l-5.7 4.2 2.2 6.8L20 17.6l-5.8 4.2 2.2-6.8-5.7-4.2h7.1z" fill="currentColor" />
+              <path d="M8 31h24M12 27h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>2027</span>
+          </div>
+        </div>
+
+        <div class="envelope-content">
+          <p class="envelope-kicker">Silvester · Германия</p>
+          <h1 class="envelope-title">Для Елены</h1>
+          <p class="envelope-subtitle">Письмо с теплом и новогодними пожеланиями</p>
+
+          <button
+            id="open-card-btn"
+            type="button"
+            class="wax-seal-btn"
+            aria-expanded="false"
+            aria-controls="card-view"
+          >
+            <span class="wax-seal-ring" aria-hidden="true"></span>
+            <span class="wax-seal-year">2027</span>
+            <span class="wax-seal-hint">Открыть</span>
+          </button>
+
+          <p class="tap-note">Нажми на печать, чтобы открыть открытку</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opened luxury stationery greeting card -->
+    <article
+      id="card-view"
+      class="card-view"
+      hidden
+      aria-label="Новогодняя открытка для Елены"
+    >
+      <div class="card-paper">
+        <!-- Corner gold ornaments -->
+        <svg class="corner corner-tl" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 44V14Q4 4 14 4H44" fill="none" stroke="currentColor" stroke-width="1.3" />
+          <path d="M10 38V18Q10 10 18 10H38" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.6" />
+          <circle cx="14" cy="14" r="2" fill="currentColor" />
+        </svg>
+        <svg class="corner corner-tr" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 44V14Q4 4 14 4H44" fill="none" stroke="currentColor" stroke-width="1.3" />
+          <path d="M10 38V18Q10 10 18 10H38" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.6" />
+          <circle cx="14" cy="14" r="2" fill="currentColor" />
+        </svg>
+        <svg class="corner corner-bl" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 44V14Q4 4 14 4H44" fill="none" stroke="currentColor" stroke-width="1.3" />
+          <path d="M10 38V18Q10 10 18 10H38" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.6" />
+          <circle cx="14" cy="14" r="2" fill="currentColor" />
+        </svg>
+        <svg class="corner corner-br" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 44V14Q4 4 14 4H44" fill="none" stroke="currentColor" stroke-width="1.3" />
+          <path d="M10 38V18Q10 10 18 10H38" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.6" />
+          <circle cx="14" cy="14" r="2" fill="currentColor" />
+        </svg>
+
+        <!-- Ribbon & Berlin Time Countdown -->
+        <div class="card-header-meta">
+          <span class="badge-de">Frohes Neues Jahr</span>
+          <div id="berlin-countdown" class="berlin-countdown" aria-live="off">
+            Загружаю время Германии…
+          </div>
+        </div>
+
+        <!-- Ornamental star divider -->
+        <div class="star-divider" aria-hidden="true">
+          <span class="line"></span>
+          <svg viewBox="0 0 24 24" class="divider-star">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor" />
+          </svg>
+          <span class="line"></span>
+        </div>
+
+        <!-- Main greeting -->
+        <header class="greeting-header">
+          <p class="greeting-de">Guten Rutsch ins neue Jahr!</p>
+          <h2 class="greeting-title">С Новым 2027 годом,<br><span class="recipient-name">Елена!</span></h2>
+        </header>
+
+        <div class="greeting-body">
+          <p>
+            Пусть 2027 год принесёт в твой дом в Германии много тёплого света,
+            уютных зимних вечеров, солнечных прогулок и поводов для искренней улыбки.
+          </p>
+          <p>
+            Желаю лёгких дорог, вдохновения, красивых путешествий, спокойствия на душе
+            и рядом людей, с которыми всегда легко и по-настоящему хорошо. Пусть даже
+            на расстоянии ты всегда чувствуешь, как тебя ценят и любят!
+          </p>
+          <p class="signature">
+            С теплом, самыми добрыми мыслями<br>и верой в твоё прекрасное новое начало
+          </p>
+        </div>
+
+        <!-- German Silvester lucky charms (Glücksbringer) -->
+        <section class="charms-section" aria-labelledby="charms-heading">
+          <h3 id="charms-heading" class="charms-heading">
+            Четыре немецких талисмана удачи — выбери свой
+          </h3>
+
+          <div id="charms-grid" class="charms-grid" role="group" aria-label="Талисманы удачи Glücksbringer">
+            <button type="button" class="charm-btn" data-charm="kleeblatt" aria-pressed="false">
+              <svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 26c-1 6-2 12-5 17" stroke="#2d6a4f" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <circle cx="17" cy="17" r="7" fill="#3a8660" />
+                <circle cx="31" cy="17" r="7" fill="#2d6a4f" />
+                <circle cx="17" cy="27" r="6.5" fill="#2d6a4f" />
+                <circle cx="31" cy="27" r="6.5" fill="#40916c" />
+                <circle cx="24" cy="22" r="3" fill="#b7e4c7" opacity="0.65" />
+              </svg>
+              <span class="charm-name">Kleeblatt</span>
+              <span class="charm-ru">Удача</span>
+            </button>
+
+            <button type="button" class="charm-btn" data-charm="hufeisen" aria-pressed="false">
+              <svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M13 11v13a11 11 0 0 0 22 0V11" fill="none" stroke="#c89b49" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M13 11v13a11 11 0 0 0 22 0V11" fill="none" stroke="#edd28e" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="13" cy="15" r="1.2" fill="#5c4213" />
+                <circle cx="35" cy="15" r="1.2" fill="#5c4213" />
+                <circle cx="14.5" cy="25.5" r="1.2" fill="#5c4213" />
+                <circle cx="33.5" cy="25.5" r="1.2" fill="#5c4213" />
+              </svg>
+              <span class="charm-name">Hufeisen</span>
+              <span class="charm-ru">Уют и дом</span>
+            </button>
+
+            <button type="button" class="charm-btn" data-charm="schwein" aria-pressed="false">
+              <svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M12 19l-3-7 8 3M36 19l3-7-8 3" fill="#e5989b" stroke="#b56576" stroke-width="1.2" stroke-linejoin="round" />
+                <ellipse cx="24" cy="26" rx="14" ry="11.5" fill="#f4b6c2" stroke="#b56576" stroke-width="1.2" />
+                <ellipse cx="24" cy="29.5" rx="6" ry="4.2" fill="#e5989b" />
+                <circle cx="21.8" cy="29.5" r="1.2" fill="#6d3b47" />
+                <circle cx="26.2" cy="29.5" r="1.2" fill="#6d3b47" />
+                <circle cx="18.5" cy="22.5" r="1.6" fill="#2c1d24" />
+                <circle cx="29.5" cy="22.5" r="1.6" fill="#2c1d24" />
+                <circle cx="19" cy="22" r="0.5" fill="#fff" />
+                <circle cx="30" cy="22" r="0.5" fill="#fff" />
+              </svg>
+              <span class="charm-name">Glücksschwein</span>
+              <span class="charm-ru">Достаток</span>
+            </button>
+
+            <button type="button" class="charm-btn" data-charm="pilz" aria-pressed="false">
+              <svg class="charm-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M19 26h10l1.8 14.5H17.2z" fill="#f5e6cf" stroke="#b99c74" stroke-width="1.1" />
+                <path d="M9 27c0-10 6.5-17 15-17s15 7 15 17z" fill="#b8333a" />
+                <circle cx="18" cy="18" r="2.6" fill="#fdf8ef" />
+                <circle cx="28" cy="15.5" r="2.1" fill="#fdf8ef" />
+                <circle cx="31.5" cy="22.5" r="2.4" fill="#fdf8ef" />
+                <circle cx="14" cy="23.5" r="1.7" fill="#fdf8ef" />
+                <circle cx="23.5" cy="22" r="1.8" fill="#fdf8ef" />
+              </svg>
+              <span class="charm-name">Fliegenpilz</span>
+              <span class="charm-ru">Чудеса</span>
+            </button>
+          </div>
+
+          <div id="charm-wish-box" class="charm-wish-box" aria-live="polite">
+            Нажми на любой талисман, чтобы открыть маленькое пожелание на 2027 год.
+          </div>
+        </section>
+
+        <!-- Interactive actions -->
+        <div class="card-actions">
+          <button id="fireworks-btn" type="button" class="btn btn-primary">
+            Запустить салют
+          </button>
+          <button id="wish-toggle-btn" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="wish-panel">
+            Загадать желание
+          </button>
+        </div>
+
+        <!-- Inline secret wish launcher -->
+        <div id="wish-panel" class="wish-panel" hidden>
+          <form id="wish-form" class="wish-form">
+            <label for="wish-input" class="wish-label">
+              Напиши желание на 2027 год (оно останется только у тебя и улетит фонариком в небо):
+            </label>
+            <div class="wish-input-row">
+              <input
+                id="wish-input"
+                type="text"
+                class="wish-input"
+                maxlength="120"
+                placeholder="Например: больше путешествий и тепла…"
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-primary btn-compact">
+                Отпустить
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <p id="wish-status" class="wish-status" aria-live="polite" hidden></p>
+
+        <footer class="card-footer">
+          <p class="footer-hint">Кстати, можно нажимать прямо на ночное небо за открыткой — там тоже вспыхивает салют ✨</p>
+          <button id="close-card-btn" type="button" class="link-btn">
+            Закрыть конверт
+          </button>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- German winter town silhouette at bottom -->
+  <div class="skyline-wrap" aria-hidden="true">
+    <svg class="skyline-svg" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="townGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b1d2e" />
+          <stop offset="100%" stop-color="#040b13" />
+        </linearGradient>
+        <linearGradient id="snowRidge" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d7e6f2" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#040b13" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+
+      <!-- Gentle snowy rolling hill -->
+      <path d="M0 165 Q240 132 520 155 T1040 148 T1440 160 L1440 200 L0 200 Z" fill="url(#snowRidge)" />
+
+      <!-- Silhouetted town skyline with Brandenburg-inspired gate & Gothic steeple -->
+      <path d="
+        M0 200 L0 158 L42 158 L42 140 L65 112 L88 140 L88 162
+        L118 162 L118 134 L144 108 L170 134 L170 156
+        L206 156 L206 122 L222 106 L238 122 L238 158
+        L280 158 L280 120 L300 120 L300 68 L307 40 L314 68 L314 120 L334 120 L334 162
+        L378 162 L378 136 L410 112 L442 136 L442 162
+        L495 162 L495 140 L535 140 L535 162
+        L590 162 L590 132 L610 132 L610 108 L628 108 L628 96 L708 96 L708 108 L726 108 L726 132 L746 132 L746 162
+        L810 162 L810 136 L836 112 L862 136 L862 160
+        L906 160 L906 130 L934 102 L962 130 L962 158
+        L1014 158 L1014 128 L1044 128 L1044 154
+        L1085 154 L1085 116 L1106 90 L1116 48 L1126 90 L1147 116 L1147 156
+        L1188 156 L1188 132 L1218 108 L1248 132 L1248 158
+        L1292 158 L1292 138 L1328 112 L1364 138 L1364 158
+        L1400 158 L1400 142 L1440 142 L1440 200 Z"
+        fill="url(#townGrad)"
+      />
+
+      <!-- Brandenburg Gate arches cutout illusion (glowing sky light behind) -->
+      <g fill="#f0b968" opacity="0.22">
+        <rect x="634" y="114" width="10" height="48" rx="1" />
+        <rect x="650" y="114" width="11" height="48" rx="1" />
+        <rect x="667" y="110" width="13" height="52" rx="1" />
+        <rect x="686" y="114" width="11" height="48" rx="1" />
+        <rect x="703" y="114" width="10" height="48" rx="1" />
+      </g>
+      <!-- Tiny quadriga hint atop gate -->
+      <path d="M663 96 Q668 82 674 86 Q679 82 683 96 Z" fill="#0b1d2e" />
+
+      <!-- Warm glowing German house windows -->
+      <g class="windows" fill="#f6c77a">
+        <rect x="54" y="142" width="5" height="7" rx="1" />
+        <rect x="68" y="142" width="5" height="7" rx="1" />
+        <rect x="134" y="132" width="5" height="7" rx="1" />
+        <rect x="148" y="132" width="5" height="7" rx="1" />
+        <rect x="141" y="146" width="5" height="7" rx="1" />
+        <rect x="216" y="130" width="5" height="7" rx="1" />
+        <rect x="295" y="134" width="4" height="8" rx="1" />
+        <rect x="315" y="134" width="4" height="8" rx="1" />
+        <rect x="394" y="138" width="5" height="7" rx="1" />
+        <rect x="408" y="138" width="5" height="7" rx="1" />
+        <rect x="422" y="138" width="5" height="7" rx="1" />
+        <rect x="510" y="148" width="5" height="6" rx="1" />
+        <rect x="826" y="138" width="5" height="7" rx="1" />
+        <rect x="840" y="138" width="5" height="7" rx="1" />
+        <rect x="922" y="132" width="5" height="7" rx="1" />
+        <rect x="938" y="132" width="5" height="7" rx="1" />
+        <rect x="930" y="146" width="5" height="7" rx="1" />
+        <rect x="1024" y="138" width="5" height="7" rx="1" />
+        <rect x="1104" y="128" width="4" height="8" rx="1" />
+        <rect x="1124" y="128" width="4" height="8" rx="1" />
+        <rect x="1206" y="134" width="5" height="7" rx="1" />
+        <rect x="1222" y="134" width="5" height="7" rx="1" />
+        <rect x="1316" y="136" width="5" height="7" rx="1" />
+        <rect x="1332" y="136" width="5" height="7" rx="1" />
+      </g>
+
+      <!-- Pine tree silhouettes on edges -->
+      <path d="M18 198 L30 144 L42 198 Z M12 198 L24 156 L36 198 Z M1392 198 L1408 134 L1424 198 Z M1378 198 L1392 152 L1406 198 Z" fill="#06121d" />
+    </svg>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
